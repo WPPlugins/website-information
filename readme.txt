@@ -3,8 +3,8 @@ Contributors: giuse
 Donate link:
 Tags: website information, quotation
 Requires at least: 4.6
-Tested up to: 5.6
-Stable tag: 0.0.1
+Tested up to: 5.7
+Stable tag: 0.0.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -59,11 +59,13 @@ Site Health summary
 
 User Agent used by the user who give you the collected information
 
+
 As you probably know the Site Health already gives a lot of information, but it includes too sensitive information as database name and database username.
 
 And most of all, it misses information like number of pages, number of posts and custom posts.
 
 However if you think the information included in the Site Health page are ok for your purpose, of course, you don't need to install this plugin.
+
 
 
 == Installation ==
@@ -76,6 +78,9 @@ However if you think the information included in the Site Health page are ok for
 
 == Changelog ==
 
+
+= 0.0.2 =
+* Fix: PHP notices
 
 = 0.0.1 =
 * First release

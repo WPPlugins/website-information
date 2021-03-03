@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class Eos_wi_Admin_System_Report {
 	public static function output() {
 		add_filter( 'load_textdomain_mofile', 'eos_wi_load_translation_file',99,2 ); //loads plugin translation files
-		load_plugin_textdomain( 'eos-wi', FALSE,EOS_wi_PLUGIN_DIR . '/languages/' );
+		load_plugin_textdomain( 'eos-wi', FALSE,EOS_WI_PLUGIN_DIR . '/languages/' );
 		echo '<div class="wrap eos">';
 		self::get_wp_environment_box();
 		self::get_server_environment_box();
@@ -77,7 +77,7 @@ class Eos_wi_Admin_System_Report {
 										</p>
                   </li>
                   <li>
-										<?php if( isset( $_SERVER['SERVER_SOFTWARE'] ) ){ ?>
+										<?php if( isset( $_SERVER['SERVER_SOFTWARE'] ) ){ ?>
                     <p><?php echo esc_html( sprintf( __( 'Server software: %s', 'eos-wi' ),$_SERVER['SERVER_SOFTWARE'] ) ); ?></p>
 										<?php } ?>
                   </li>
