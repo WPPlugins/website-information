@@ -3,8 +3,8 @@ Contributors: giuse
 Donate link:
 Tags: website information, quotation
 Requires at least: 4.6
-Tested up to: 5.7
-Stable tag: 0.0.2
+Tested up to: 5.8
+Stable tag: 0.0.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -49,11 +49,9 @@ Number of Post Types
 
 Number of queryable Post Types
 
-Number of Pages
-
-Number of Blog Posts
-
 Total Number of posts (any type)
+
+Number of posts for each post type
 
 Site Health summary
 
@@ -78,6 +76,9 @@ However if you think the information included in the Site Health page are ok for
 
 == Changelog ==
 
+
+= 0.0.3 =
+* Added: number of posts for each post type
 
 = 0.0.2 =
 * Fix: PHP notices

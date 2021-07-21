@@ -174,10 +174,20 @@ class Eos_wi_Admin_System_Report {
 	}
 	public static function add_content_box() {
 		$post_types = get_post_types();
-		$post_types_queryable = get_post_types( array( 'publicly_queryable' => true ) );
-		$pages = get_posts( array( 'posts_per_page' => -1,'post_type' => 'page' ) );
-		$blog_posts = get_posts( array( 'posts_per_page' => -1,'post_type' => 'post' ) );
+		$post_types_queryable = get_post_types( array( 'publicly_queryable' => true,'public' => true ) );
 		$posts = get_posts( array( 'posts_per_page' => -1,'post_type' => $post_types ) );
+		$exclude = array(
+			'revision',
+			'nav_menu_item',
+			'wp_block',
+			'custom_css',
+			'customize_changeset',
+			'oembed_cache',
+			'user_request',
+			'shop_order',
+			'shop_order_refund',
+			'shop_coupon'
+		);
 	?>
 	<div class="eos-widget-full top">
 		<div class="eos-widget settings-box">
@@ -185,11 +195,23 @@ class Eos_wi_Admin_System_Report {
 				<div class="eos-list">
 					<ul>
 						<li>
+							<p>______</p>
 							<p><?php printf( esc_html__( 'Number of Post Types %s', 'eos-wi' ),count( $post_types ) ); ?></p>
 							<p><?php printf( esc_html__( 'Queryable Post Types %s', 'eos-wi' ),count( $post_types_queryable ) ); ?></p>
-							<p><?php printf( esc_html__( 'Number of Pages: %s', 'eos-wi' ),count( $pages ) ); ?></p>
-							<p><?php printf( esc_html__( 'Number of Blog Posts: %s', 'eos-wi' ),count( $blog_posts) ); ?></p>
-							<p><?php printf( esc_html__( 'Total Number of posts (any type): %s', 'eos-wi' ),count( $posts) ); ?></p>
+							<p><?php printf( esc_html__( 'Number of posts (any type): %s', 'eos-wi' ),count( $posts) ); ?></p>
+							<p>______</p>
+							<p></p>
+							<?php foreach( $post_types as $post_type ){
+								$labsObj = get_post_type_object( $post_type );
+								if( !in_array( $post_type,$exclude ) && isset( $labsObj->labels ) ){
+									$labs = $labsObj->labels;
+									$labs_name = isset( $labs->name ) ? $labs->name : $post_type;
+									$posts = get_posts( array( 'posts_per_page' => -1,'post_type' => $post_type ) );
+								?>
+								<p><?php printf( esc_html__( 'Number of %s: %s', 'eos-wi' ),'<strong>'.$labs_name.'</strong>',count( $posts ) ); ?></p>
+								<?php
+								}
+							} ?>
 						</li>
 				</ul>
 			</div>
