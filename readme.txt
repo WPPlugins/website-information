@@ -4,7 +4,7 @@ Donate link:
 Tags: website information, quotation
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 0.0.3
+Stable tag: 0.0.4
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -76,6 +76,10 @@ However if you think the information included in the Site Health page are ok for
 
 == Changelog ==
 
+
+= 0.0.4 =
+* Added: PHP extensions
+* Fixed: fatal error if WP < 5.2
 
 = 0.0.3 =
 * Added: number of posts for each post type

@@ -11,6 +11,7 @@ class Eos_wi_Admin_System_Report {
 		echo '<div class="wrap eos">';
 		self::get_wp_environment_box();
 		self::get_server_environment_box();
+		self::get_extensions_box();
 		self::get_active_plugins_box();
 		self::get_theme_box();
 		self::add_content_box();
@@ -84,6 +85,26 @@ class Eos_wi_Admin_System_Report {
                 </ul>
             </div>
         </div>
+    </div>
+    <?php
+	}
+	public static function get_extensions_box() {
+		$php_extensions = get_loaded_extensions();
+		$html = '<ul>';
+		foreach( $php_extensions as $extension ){
+		 $html .= '<li><span>'.$extension.', </span></li>';
+		}
+		$html = rtrim( $html,', ' ).'</ul>';
+		?>
+    <div class="eos-widget-full top">
+			<div class="eos-widget-full top">
+	        <div class="eos-widget settings-box">
+	            <p class="eos-label" style="font-size:30px;"><?php esc_html_e( 'PHP Extensions', 'eos-wi' ); ?></p>
+	            <div class="eos-list">
+									<?php echo $html; ?>
+	            </div>
+	        </div>
+	    </div>
     </div>
     <?php
 	}
@@ -220,6 +241,7 @@ class Eos_wi_Admin_System_Report {
 	<?php
 	}
 	public static function add_sitehealth_box() {
+		if( !file_exists( ABSPATH.'/wp-admin/includes/class-wp-site-health.php' ) ) return;
 		require_once ABSPATH.'/wp-admin/includes/class-wp-site-health.php';
 		$site_health = get_transient( 'health-check-site-status-result' );
 		if( !$site_health ) return;

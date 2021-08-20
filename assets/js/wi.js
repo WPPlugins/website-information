@@ -2,8 +2,7 @@ jQuery(document).ready(function($) {
 	$('#eos-user-agent').text(navigator.userAgent);
 	var $textArea = $( '#eos-debug-report' ).find( 'textarea' );
 	$(".eos-widget.settings-box").each(function(index,element) {
-		var title = $(this).find('.eos-label').text();
-		var val = $(this).find('li').text().replace(/  /g,'').replace(/\n\n/g,'; ');
+		var title = $(this).find('.eos-label').text(),val = $(this).find('li').text().replace(/  /g,'').replace(/\n\n/g,'; ');
 		$textArea.val($textArea.val() + title + '\n' + val + '\n\n');
 	});
 	$('#copy-for-support').on('click', function() {
