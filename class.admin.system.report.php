@@ -13,7 +13,9 @@ class Eos_wi_Admin_System_Report {
 		self::get_server_environment_box();
 		self::get_extensions_box();
 		self::get_active_plugins_box();
+		self::get_plugin_updates_box();
 		self::get_theme_box();
+		self::get_theme_updates_box();
 		self::add_content_box();
 		self::add_sitehealth_box();
 		self::add_user_agent_box();
@@ -156,6 +158,25 @@ class Eos_wi_Admin_System_Report {
         </div>
 		<?php
 	}
+	public static function get_plugin_updates_box() {
+		$updates = get_plugin_updates();
+		?>
+		<div class="eos-widget-full top">
+			<div class="eos-widget settings-box">
+				<p class="eos-label" style="font-size:30px;"><?php esc_html_e( 'Plugins to be updated', 'eos-wi' ); ?></p>
+				<div class="eos-list">
+					<ul>
+					<?php
+					foreach( $updates as $update ) {
+						?>
+						<li><a style="text-decoration:none" href="<?php echo esc_url( $update->PluginURI ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $update->Name.' (From '.$update->Version.' to '.$update->update->new_version.')' ); ?>;</a></li>
+						<?php } ?>
+						</ul>
+	          </div>
+	      </div>
+	  </div>
+		<?php
+	}
 	public static function get_theme_box() {
 		include_once( ABSPATH . 'wp-admin/includes/theme-install.php' );
 		$active_theme = wp_get_theme();
@@ -192,6 +213,26 @@ class Eos_wi_Admin_System_Report {
             </div>
         </div>
         <?php
+	}
+	public static function get_theme_updates_box() {
+		$updates = get_theme_updates();
+		?>
+		<div class="eos-widget-full top">
+			<div class="eos-widget settings-box">
+				<p class="eos-label" style="font-size:30px;"><?php esc_html_e( 'Themes to be updated', 'eos-wi' ); ?></p>
+				<div class="eos-list">
+					<ul>
+					<?php
+					foreach( $updates as $name => $obj ) {
+						$update = $obj->update;
+						?>
+						<li><a style="text-decoration:none" href="<?php echo esc_url( $update['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $name.' (From '.$obj->Version.' to '.$update['new_version'].')' ); ?>;</a></li>
+						<?php } ?>
+						</ul>
+						</div>
+				</div>
+		</div>
+		<?php
 	}
 	public static function add_content_box() {
 		$post_types = get_post_types();

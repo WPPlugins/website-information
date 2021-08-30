@@ -4,7 +4,7 @@ Donate link:
 Tags: website information, quotation
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 0.0.4
+Stable tag: 0.0.5
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ It collects some useful information about the website (number of posts, server e
 
 == Description ==
 
-It collects some useful information about the website (number of posts, server environment, active plugins...).
+It collects some useful information about the website (number of posts, server environment, active plugins, plugins and theme that need updates...).
 
 If you need for example to give a quotation to restyle or optimise a website, without the need to log in to the backend, you can ask to install this plugin and give you the collected information.
 
@@ -76,6 +76,9 @@ However if you think the information included in the Site Health page are ok for
 
 == Changelog ==
 
+
+= 0.0.5 =
+* Added: list of plugins and themes that need updates
 
 = 0.0.4 =
 * Added: PHP extensions
