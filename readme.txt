@@ -1,9 +1,9 @@
 === Website Information ===
 Contributors: giuse
-Donate link: buymeacoffee.com/josem
+Donate link:
 Tags: website information, quotation
 Requires at least: 4.6
-Tested up to: 7.2
+Tested up to: 5.9
 Stable tag: 0.0.6
 Requires PHP: 5.6
 License: GPLv2 or later
