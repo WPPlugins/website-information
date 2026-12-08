@@ -50,6 +50,23 @@ class Eos_wi_Admin_System_Report {
 	public static function get_server_environment_box() {
 		global $wpdb;
 		$host_name = function_exists( 'gethostname' ) ? gethostname() : false;
+		global $wpdb;
+		$querystr = 'SELECT table_schema AS "Database", ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) AS "Size (MB)" FROM information_schema.TABLES GROUP BY table_schema;';
+		$dbs_info = $wpdb->get_results( $querystr );
+		if( is_array( $dbs_info ) && !empty( $dbs_info ) ){
+			foreach( $dbs_info as $db_info ){
+				if( is_object( $db_info ) ){
+					if( DB_NAME === $db_info->Database ){
+						$vars = get_object_vars( $db_info );
+						if( NULL !== $vars ){
+							foreach( $vars as $k => $v ){
+								$db_size = false !== strpos( '_'.$k,'Size' ) ? $v : false;
+							}
+						}
+					}
+				}
+			}
+		}
 		?>
     <div class="eos-widget-full top">
         <div class="eos-widget settings-box">
@@ -78,6 +95,11 @@ class Eos_wi_Admin_System_Report {
 										echo $wpdb->db_version();
 										?></strong>
 										</p>
+                  </li>
+                  <li>
+										<?php if( $db_size ){ ?>
+                    <p><?php echo esc_html( sprintf( __( 'Database size: %s Mb', 'eos-wi' ),$db_size ) ); ?></p>
+										<?php } ?>
                   </li>
                   <li>
 										<?php if( isset( $_SERVER['SERVER_SOFTWARE'] ) ){ ?>
